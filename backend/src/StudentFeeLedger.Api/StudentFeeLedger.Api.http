@@ -1,0 +1,6 @@
+@StudentFeeLedger.Api_HostAddress = http://localhost:5001
+
+GET {{StudentFeeLedger.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
