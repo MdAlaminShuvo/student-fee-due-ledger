@@ -158,7 +158,15 @@ What `load-test/load_test.js` verifies:
 3. **20-way overpayment race** against one student's remaining due — asserts **exactly 1 `201 Created` and 19 `422 Unprocessable Entity`**, leaving `due === 0`.
 4. **10-way reversal race** on a single payment — asserts **exactly 1 `200 OK` and 9 `409 Conflict`**.
 
-*(Note: PostgreSQL and Redis run via Docker Compose or local services; run `docker compose up -d` and execute `node load-test/load_test.js` to capture machine-specific RPS and latency numbers.)*
+### Observed Results (Local Windows 11, PostgreSQL 16.6 + Redis 5.0.14.1, .NET 8)
+
+```text
+📖 Cached Reads (200 reqs): 200/200 OK | Total: 162.1ms | RPS: 1233.9 | p50: 120.96ms | p95: 123.82ms
+💳 Concurrent Payments (100 reqs): 100/100 Created | Total: 1808.8ms | RPS: 55.3 | p50: 1395.94ms | p95: 1736.02ms
+🧾 Gapless & Unique Receipts Check: ✅ PASS (0 gaps, 0 duplicates)
+🔒 Overpayment Concurrency Guard (20 threads): 201 Created=1, 422 Rejected=19, Final Due=0 ✅ PASS
+↩️  Reversal Concurrency Guard (10 threads): 200 Reversed=1, 409 Conflict=9 ✅ PASS
+```
 
 ---
 
